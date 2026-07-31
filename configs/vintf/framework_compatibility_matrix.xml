@@ -182,4 +182,43 @@
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Dolby Codec2 component store -->
+    <hal format="hidl" optional="false">
+        <name>android.hardware.media.c2</name>
+        <version>1.0</version>
+        <interface>
+            <name>IComponentStore</name>
+            <instance>dolby</instance>
+        </interface>
+    </hal>
+
+    <!-- Dolby DMS (AIDL) -->
+    <hal format="aidl" optional="false">
+        <name>vendor.dolby.dms</name>
+        <version>1</version>
+        <interface>
+            <name>IDms</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+
+    <!-- Dolby DVS (HIDL) -->
+    <hal format="hidl" optional="false">
+        <name>vendor.dolby.dvs</name>
+        <version>1.0</version>
+        <interface>
+            <name>IDvs</name>
+            <instance>dvs-hal-service</instance>
+        </interface>
+    </hal>
+
+    <!-- Dolby hardware DMS (HIDL) -->
+    <hal format="hidl" optional="false">
+        <name>vendor.dolby.hardware.dms</name>
+        <version>2.0</version>
+        <interface>
+            <name>IDms</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
 </compatibility-matrix>
