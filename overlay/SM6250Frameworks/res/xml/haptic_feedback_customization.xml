@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<haptic-feedback-constants>
+    <!-- GESTURE_END: use the populated CLICK waveform (zero-based slot 0). -->
+    <constant id="13">
+        <vibration-effect>
+            <predefined-effect name="click" />
+        </vibration-effect>
+    </constant>
+
+    <!-- GESTURE_THRESHOLD_ACTIVATE: modern SystemUI back gesture feedback.
+         Use "thud" for slot 3. "texture_tick" selects the lighter slot 9 only
+         when the vibrator HAL advertises that predefined effect. -->
+    <constant id="23">
+        <vibration-effect>
+            <predefined-effect name="thud" />
+        </vibration-effect>
+    </constant>
+</haptic-feedback-constants>
