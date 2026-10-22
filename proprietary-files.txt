@@ -541,6 +541,10 @@ vendor/etc/init/vendor.qti.hardware.dsp@1.0-service.rc
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
+# Face unlock
+system/app/MiuiBiometric/MiuiBiometric.apk:vendor/etc/faceunlock/resources.zip
+system/lib64/libstfaceunlockocl.so:vendor/lib64/libstfaceunlockocl.so
+
 # Fingerprint
 vendor/lib64/hw/fingerprint.fpc.default.so
 vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME
