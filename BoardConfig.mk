@@ -37,9 +37,6 @@ BOARD_SUPPORTS_SOUND_TRIGGER := true
 TARGET_BOOTLOADER_BOARD_NAME := atoll
 TARGET_NO_BOOTLOADER := true
 
-# Camera
-MALLOC_SVELTE := true
-
 # Display
 TARGET_SCREEN_DENSITY := 420
 
@@ -89,9 +86,6 @@ BOARD_KERNEL_CMDLINE += service_locator.enable=1
 
 # Media
 TARGET_USES_ION := true
-
-# Miuicamera
--include device/xiaomi/miuicamera-miatoll/BoardConfig.mk
 
 # OTA assert
 TARGET_OTA_ASSERT_DEVICE := curtana,excalibur,gram,joyeuse,miatoll
@@ -161,6 +155,7 @@ include device/voltage/sepolicy/libperfmgr/sepolicy.mk
 include device/voltage/sepolicy/libion/sepolicy.mk
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 include $(DEVICE_PATH)/sepolicy/SEPolicy-diag.mk
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Updater

@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Debayan Kar <kardebayan3@gmail.com>
+Date: Sat, 12 Dec 2026 21:23:35 +0000
+Subject: [PATCH] Use the built-in short video mode on miatoll
+
+Curtana, Excalibur (and Joyeuse through it) and Gram choose MiLive for
+short video. MiLive records through a native library in a split that is
+downloaded at runtime, and with the Codec2-only media stack used here
+that library never writes a video track, so recording stops at once.
+Select the Fun short video mode instead, like the Common device class,
+which records through MediaCodec and MediaMuxer in the app itself.
+---
+ smali_classes2/com/mi/device/Curtana.smali   | 2 +-
+ smali_classes2/com/mi/device/Excalibur.smali | 2 +-
+ smali_classes2/com/mi/device/Gram.smali      | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/smali_classes2/com/mi/device/Curtana.smali b/smali_classes2/com/mi/device/Curtana.smali
+index aa59689d165f..5a874284bea5 100644
+--- a/smali_classes2/com/mi/device/Curtana.smali
++++ b/smali_classes2/com/mi/device/Curtana.smali
+@@ -212,7 +212,7 @@
+ .method public o000O0o()I
+     .locals 0
+ 
+-    const/4 p0, 0x2
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+diff --git a/smali_classes2/com/mi/device/Excalibur.smali b/smali_classes2/com/mi/device/Excalibur.smali
+index 6d241072b029..da9e6820f4eb 100644
+--- a/smali_classes2/com/mi/device/Excalibur.smali
++++ b/smali_classes2/com/mi/device/Excalibur.smali
+@@ -212,7 +212,7 @@
+ .method public o000O0o()I
+     .locals 0
+ 
+-    const/4 p0, 0x2
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+diff --git a/smali_classes2/com/mi/device/Gram.smali b/smali_classes2/com/mi/device/Gram.smali
+index f514a134b730..e344e2e3f261 100644
+--- a/smali_classes2/com/mi/device/Gram.smali
++++ b/smali_classes2/com/mi/device/Gram.smali
+@@ -212,7 +212,7 @@
+ .method public o000O0o()I
+     .locals 0
+ 
+-    const/4 p0, 0x2
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method

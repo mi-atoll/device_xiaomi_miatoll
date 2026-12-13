@@ -5,6 +5,11 @@ vendor.fastrpc.disable.adsprpcd_sensorspd.daemon=1
 # Audio service timeout
 audio.service.client_wait_ms=10000
 
+# Camera
+persist.vendor.camera.privapp.list=com.android.camera
+ro.com.google.lens.oem_camera_package=com.android.camera
+ro.miui.notch=1
+
 # CNE
 persist.vendor.cne.feature=1
 

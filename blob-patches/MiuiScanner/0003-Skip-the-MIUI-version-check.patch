@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Debayan Kar <kardebayan3@gmail.com>
+Date: Sun, 13 Dec 2026 05:16:10 +0000
+Subject: [PATCH] Skip the MIUI version check
+
+Scanner and QR result screens refuse to work and ask to update MIUI
+unless ro.miui.ui.version.name holds a number of at least 8, which is
+unset without MIUI. Setting it would make other apps treat the system
+as MIUI, so make the check pass here instead.
+---
+ smali/com/xiaomi/scanner/util/AppUtil.smali | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/smali/com/xiaomi/scanner/util/AppUtil.smali b/smali/com/xiaomi/scanner/util/AppUtil.smali
+index 8b89e91a0bfd..21ee05f8ce09 100644
+--- a/smali/com/xiaomi/scanner/util/AppUtil.smali
++++ b/smali/com/xiaomi/scanner/util/AppUtil.smali
+@@ -1419,6 +1419,10 @@
+ .method public static isRightVersion()Z
+     .locals 8
+ 
++    const/4 v0, 0x1
++
++    return v0
++
+     const/4 v0, 0x0
+ 
+     :try_start_0
+-- 
+2.43.0
+

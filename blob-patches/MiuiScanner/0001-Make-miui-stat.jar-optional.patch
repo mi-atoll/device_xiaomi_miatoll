@@ -1,0 +1,27 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Debayan Kar <kardebayan3@gmail.com>
+Date: Sun, 13 Dec 2026 05:16:10 +0000
+Subject: [PATCH] Make miui-stat.jar optional
+
+The manifest requires the miui-stat.jar shared library. Stock declares
+it in platform-miui.xml but doesn't ship the jar, and the app has no
+references to its classes. The package manager here only registers
+libraries whose file exists and refuses packages that require a missing
+one, so mark it as not required.
+---
+ AndroidManifest.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index a7ada7c46221..0525774ef6cf 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -79,7 +79,7 @@
+         <meta-data android:name="app_description_content" android:resource="@string/app_description_content"/>
+         <meta-data android:name="android.max_aspect" android:value="2.2"/>
+         <meta-data android:name="homework_appid" android:value="xiaomisaoyisao"/>
+-        <uses-library android:name="miui-stat.jar" android:required="true"/>
++        <uses-library android:name="miui-stat.jar" android:required="false"/>
+         <meta-data android:name="required_permissions" android:value="@string/required_permissions"/>
+         <activity android:clearTaskOnLaunch="true" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:excludeFromRecents="true" android:finishOnCloseSystemDialogs="true" android:launchMode="singleInstance" android:name="com.xiaomi.scanner.dialog.ShowCTADialogActivity" android:showForAllUsers="true" android:theme="@style/Theme.ShowCTADialogActivity"/>
+         <receiver android:exported="true" android:name="com.xiaomi.scanner.module.code.app.BarCodeScannerReceiver" android:permission="com.xiaomi.scanner.receiver.RECEIVER">

@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Debayan_Kar <kardebayan3@gmail.com>
+Date: Sat, 12 Dec 2026 21:23:19 +0000
+Subject: [PATCH] Keep the custom watermark without MiSys
+
+Curtana, Excalibur (and Joyeuse through it) and Gram all enable the
+MiSys watermark path, so saveCustomWatermark2File() first writes the
+device watermark to persist through vendor.xiaomi.hardware.misys and
+only keeps its own copy when that write succeeds. Miatoll doesn't ship
+MiSys, and nothing reads the persist copy: the camera HAL only reads
+calibration data from /mnt/vendor/persist/camera and the app draws the
+watermark itself from its files directory. Skip the persist write and
+always keep the local copy.
+---
+ .../com/android/camera/watermark/gen2/WaterMarkUtil2.smali      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/camera/watermark/gen2/WaterMarkUtil2.smali b/smali_classes2/com/android/camera/watermark/gen2/WaterMarkUtil2.smali
+index f4ac72136bd4..1c1dbfe641a5 100644
+--- a/smali_classes2/com/android/camera/watermark/gen2/WaterMarkUtil2.smali
++++ b/smali_classes2/com/android/camera/watermark/gen2/WaterMarkUtil2.smali
+@@ -2085,7 +2085,7 @@
+ 
+     const/16 v5, 0x5a
+ 
+-    if-eqz v4, :cond_0
++    goto :cond_0
+ 
+     .line 5
+     new-instance v0, Ljava/io/ByteArrayOutputStream;

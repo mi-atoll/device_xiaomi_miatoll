@@ -1,0 +1,71 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Debayan Kar <kardebayan3@gmail.com>
+Date: Sun, 13 Dec 2026 05:16:10 +0000
+Subject: [PATCH] Treat the system as a stable build without miui.os.Build
+
+AppUI reads miui.os.Build.IS_ALPHA_BUILD, IS_DEVELOPMENT_VERSION and
+IS_STABLE_VERSION without a guard once a cloud control config has been
+cached, which throws NoClassDefFoundError without the MIUI framework.
+Use the values of a stable build, as on stock.
+---
+ smali/com/xiaomi/scanner/app/AppUI.smali | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/smali/com/xiaomi/scanner/app/AppUI.smali b/smali/com/xiaomi/scanner/app/AppUI.smali
+index c002cc2bac1f..843337db1e45 100644
+--- a/smali/com/xiaomi/scanner/app/AppUI.smali
++++ b/smali/com/xiaomi/scanner/app/AppUI.smali
+@@ -1121,7 +1121,7 @@
+ 
+     .line 998
+     :cond_0
+-    sget-boolean v1, Lmiui/os/Build;->IS_ALPHA_BUILD:Z
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_1
+ 
+@@ -1139,7 +1139,7 @@
+ 
+     .line 1002
+     :cond_1
+-    sget-boolean v1, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_2
+ 
+@@ -1157,7 +1157,7 @@
+ 
+     .line 1006
+     :cond_2
+-    sget-boolean v1, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/4 v1, 0x1
+ 
+     if-eqz v1, :cond_3
+ 
+@@ -1213,7 +1213,7 @@
+ 
+     .line 967
+     :cond_0
+-    sget-boolean v1, Lmiui/os/Build;->IS_ALPHA_BUILD:Z
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_1
+ 
+@@ -1231,7 +1231,7 @@
+ 
+     .line 971
+     :cond_1
+-    sget-boolean v1, Lmiui/os/Build;->IS_DEVELOPMENT_VERSION:Z
++    const/4 v1, 0x0
+ 
+     if-eqz v1, :cond_2
+ 
+@@ -1249,7 +1249,7 @@
+ 
+     .line 975
+     :cond_2
+-    sget-boolean v1, Lmiui/os/Build;->IS_STABLE_VERSION:Z
++    const/4 v1, 0x1
+ 
+     if-eqz v1, :cond_3
+ 
