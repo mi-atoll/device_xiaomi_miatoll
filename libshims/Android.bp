@@ -1,6 +1,5 @@
 //
-// Copyright (C) 2021 The LineageOS Project
-//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
 
@@ -9,4 +8,10 @@ cc_library_shared {
     vendor: true,
     shared_libs: ["liblog"],
     srcs: ["fakelogprint/fakelogprint.cpp"],
+}
+
+cc_library_shared {
+    name: "libcamera_dirty_shim",
+    srcs: ["libcamera_dirty_shim.cpp"],
+    vendor: true,
 }

@@ -60,6 +60,10 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('fakelogprint.so'),
     ('vendor/lib64/camera/components/com.qti.node.dewarp.so', 'vendor/lib64/camera/components/com.vidhance.node.eis.so'): blob_fixup()
         .replace_needed('libui.so', 'libui-v34.so'),
+    'vendor/lib64/libcamera_dirty.so': blob_fixup()
+        .clear_symbol_version('malloc')
+        .binary_regex_replace(b'\x00malloc\x00', b'\x00pmallc\x00')
+        .add_needed('libcamera_dirty_shim.so'),
     'vendor/lib64/camera/components/com.qti.node.watermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
     'vendor/lib64/hw/fingerprint.fpc.default.so': blob_fixup()
