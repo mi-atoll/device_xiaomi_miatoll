@@ -1,6 +1,7 @@
 # All unpinned blobs below are extracted from V14.0.4.0.SJWMIXM (CURTANAGlobal)
 # excalibur: V14.0.2.0.SJXINXM (EXCALIBURINGlobal)
 # joyeuse: V14.0.3.0.SJZMIXM (JOYEUSEGlobal)
+# mojito: V14.0.9.0.SKGMIXM (MOJITOGlobal)
 # nabu: V816.0.6.0.TKXMIXM (NABUGlobal)
 # vayu: V14.0.3.0.TJUMIXM (VAYUGlobal)
 
@@ -769,12 +770,12 @@ system_ext/lib64/libmmparser_lite.so|afd7b441e1bce732c14f5f8f49821d43bb2ee791
 vendor/lib/libmmosal.so;MODULE_SUFFIX=_vendor|bc3378f26f668c3060174a6abc8e7a640dd9730d
 vendor/lib64/libmmosal.so;MODULE_SUFFIX=_vendor|85745ad4fc147830e595fce1985b2079566888da
 
-# Media (Codec2) - from nabu
-vendor/bin/hw/vendor.qti.media.c2@1.0-service|434bd2feb1846a7e02441be2213bac8d2e22c3f7
+# Media (Codec2) - from mojito
+vendor/bin/hw/vendor.qti.media.c2@1.0-service|83c2effb6f76cb095bae840d95a2026014d92fe9
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc|11209316ba8aae64b689217bc13b0804f6620678
 vendor/etc/seccomp_policy/codec2.vendor.base.policy|05b0779b5da2ea640984d46a46a796edeaab5fab
 vendor/etc/seccomp_policy/codec2.vendor.ext.policy|6a9a9eb3261048f02805261568097410e1a23b2d
-vendor/lib/libqcodec2.so|18d50108355f56521b14a5d04c72d64b3d92d2a3
+vendor/lib/libqcodec2.so|01b1f94e7d17c5616635141ff7bc5e3f304b48f0
 
 # NFC
 vendor/etc/libnfc-nci.conf
