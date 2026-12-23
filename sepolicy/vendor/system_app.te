@@ -1,0 +1,3 @@
+# Allow system_app (e.g. GameSpace) to read Adreno KGSL frequency and load
+r_dir_file(system_app, vendor_sysfs_kgsl)
+allow system_app vendor_sysfs_kgsl_gpuclk:file r_file_perms;
