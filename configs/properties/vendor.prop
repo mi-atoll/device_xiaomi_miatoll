@@ -221,6 +221,12 @@ vendor.video.disable.ubwc=1
 ro.vendor.extension_library=libqti-perfd-client.so
 vendor.perf.framepacing.enable=1
 
+# PowerHAL
+vendor.powerhal.disp.idle_support=false
+vendor.powerhal.interaction.min=200
+vendor.powerhal.interaction.max=1500
+vendor.powerhal.interaction.offset=0
+
 # Radio
 persist.radio.multisim.config=dsds
 persist.vendor.radio.add_power_save=1
