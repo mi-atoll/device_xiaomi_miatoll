@@ -89,8 +89,6 @@ $(call soong_config_set,qtidisplay,gralloc_handle_has_reserved_size,true)
 
 # Dolby
 $(call inherit-product, vendor/dolby/dolby-setup.mk)
-# Dolby Vision
-TARGET_SUPPORTS_DOVI := true
 
 # DRM
 PRODUCT_PACKAGES += \
